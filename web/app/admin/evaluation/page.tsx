@@ -280,7 +280,7 @@ export default function EvaluationPage() {
               </h1>
             </div>
             <p className="text-xs text-slate-500 max-w-2xl">
-              Live validation of Qwen 2.5-3B calibrated sentiment predictions against human ground-truth annotations. Automatically updates in real time as you annotate tweets.
+              Qwen 2.5-3B sentiment predictions validated against human ground-truth labels.
             </p>
           </div>
 
@@ -323,7 +323,7 @@ export default function EvaluationPage() {
             <HelpCircle className="h-10 w-10 text-indigo-400 mx-auto" />
             <h2 className="text-lg font-bold text-slate-800">No Human Ground Truth Found</h2>
             <p className="text-xs text-slate-500 max-w-md mx-auto">
-              You haven&apos;t annotated any tweets matching the current filter. Go to the Annotation Studio and label candidates to generate live evaluation metrics!
+              No annotated posts match the current filter.
             </p>
             <div className="pt-2">
               <Link
@@ -371,7 +371,7 @@ export default function EvaluationPage() {
                   </div>
 
                   <p className="text-xs text-slate-500 leading-relaxed">
-                    Quadratic penalty: <code className="text-slate-700 font-mono">w = 1 - (i-j)²/4</code>. Heavily penalizes extreme polar flips (positive vs negative) while granting 75% agreement credit to adjacent confusion.
+                    Quadratic weighting — heavy penalty on polar flips.
                   </p>
                 </div>
 
@@ -396,7 +396,7 @@ export default function EvaluationPage() {
                   </div>
 
                   <p className="text-xs text-slate-500 leading-relaxed">
-                    Linear penalty: <code className="text-slate-700 font-mono">w = 1 - |i-j|/2</code>. Penalizes misclassifications proportionally to their ordinal distance on the 3-point sentiment scale.
+                    Linear weighting — proportional ordinal distance penalty.
                   </p>
                 </div>
 
@@ -421,7 +421,7 @@ export default function EvaluationPage() {
                   </div>
 
                   <p className="text-xs text-slate-500 leading-relaxed">
-                    Exact agreement corrected for chance: <code className="text-slate-700 font-mono">(p_o - p_e) / (1 - p_e)</code>. Observed agreement: <strong>{(metrics.observedAgreement * 100).toFixed(1)}%</strong> vs chance: <strong>{(metrics.expectedAgreement * 100).toFixed(1)}%</strong>.
+                    Observed: <strong>{(metrics.observedAgreement * 100).toFixed(1)}%</strong> • Chance: <strong>{(metrics.expectedAgreement * 100).toFixed(1)}%</strong>
                   </p>
                 </div>
               </div>
@@ -471,7 +471,7 @@ export default function EvaluationPage() {
                     {(metrics.polarFlipRate * 100).toFixed(1)}%
                   </div>
                   <p className="text-[10px] sm:text-[11px] text-slate-400">
-                    {metrics.polarFlipCount} extreme errors (pos ↔ neg)
+                    {metrics.polarFlipCount} polar {metrics.polarFlipCount === 1 ? "flip" : "flips"} (pos ↔ neg)
                   </p>
                 </div>
 
@@ -484,7 +484,7 @@ export default function EvaluationPage() {
                     {(metrics.offByOneRate * 100).toFixed(1)}%
                   </div>
                   <p className="text-[10px] sm:text-[11px] text-slate-400">
-                    {metrics.offByOneCount} off-by-one errors (neu ↔ pos/neg)
+                    {metrics.offByOneCount} adjacent {metrics.offByOneCount === 1 ? "error" : "errors"} (neu ↔ pos/neg)
                   </p>
                 </div>
               </div>
@@ -599,7 +599,7 @@ export default function EvaluationPage() {
                   </div>
 
                   <p className="text-xs text-slate-500">
-                    A well-calibrated architecture is confident when it is right, and uncertain when it is wrong.
+                    Mean model confidence across agreements and disagreements.
                   </p>
 
                   <div className="space-y-3 pt-2">
@@ -641,10 +641,6 @@ export default function EvaluationPage() {
                       </div>
                     </div>
                   </div>
-                </div>
-
-                <div className="rounded-2xl p-3 bg-indigo-50/60 border border-indigo-100 text-[11px] text-indigo-900 leading-relaxed">
-                  <strong>Insight:</strong> If confidence on agreements is significantly higher than disagreements, the architecture&apos;s probability calibration is functioning soundly.
                 </div>
               </div>
             </div>

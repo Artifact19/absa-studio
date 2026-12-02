@@ -513,7 +513,7 @@ export function PurgeDialog({
                 <div className="rounded-xl bg-amber-500/15 border border-amber-500/30 p-2.5 text-xs text-amber-900 font-semibold flex items-center gap-2">
                   <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0" />
                   <span>
-                    Warning: You chose NOT to preserve human labels. {preview.labeled} ground-truth annotations will be permanently deleted!
+                    Warning: {preview.labeled} ground-truth human annotations will be permanently deleted.
                   </span>
                 </div>
               )}
