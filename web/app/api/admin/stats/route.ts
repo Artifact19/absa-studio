@@ -11,59 +11,29 @@ export async function GET(req: NextRequest) {
   try {
     const supabase = sb();
 
-    // 1. Total records and sentiment distribution
-    let totalRecords: number | null = null;
-    let countPos: number | null = null;
-    let countNeg: number | null = null;
-    let countNeu: number | null = null;
+    // 1. Total records and sentiment distribution (query absa_tweets_v so PostgREST sees the `sentiment` alias)
+    const [resTotal, resPos, resNeg, resNeu] = await Promise.all([
+      supabase.from("absa_tweets_v").select("*", { count: "exact", head: true }),
+      supabase.from("absa_tweets_v").select("*", { count: "exact", head: true }).eq("sentiment", "positive"),
+      supabase.from("absa_tweets_v").select("*", { count: "exact", head: true }).eq("sentiment", "negative"),
+      supabase.from("absa_tweets_v").select("*", { count: "exact", head: true }).eq("sentiment", "neutral"),
+    ]);
 
-    const resTotal = await supabase
-      .from("absa_tweets")
-      .select("*", { count: "exact", head: true });
+    if (resPos.error) console.error("Admin stats positive count error:", resPos.error);
+    if (resNeg.error) console.error("Admin stats negative count error:", resNeg.error);
+    if (resNeu.error) console.error("Admin stats neutral count error:", resNeu.error);
 
-    if (resTotal.count !== null && resTotal.count !== undefined) {
-      totalRecords = resTotal.count;
-      const resPos = await supabase
+    let totalRecords: number | null = resTotal.count;
+    const countPos: number | null = resPos.count;
+    const countNeg: number | null = resNeg.count;
+    const countNeu: number | null = resNeu.count;
+
+    if (resTotal.error || totalRecords === null || totalRecords === undefined) {
+      if (resTotal.error) console.error("Admin stats total count view error:", resTotal.error);
+      const resFallback = await supabase
         .from("absa_tweets")
-        .select("*", { count: "exact", head: true })
-        .eq("qwen2.5-3b-instruct_sentiment", "positive");
-      countPos = resPos.count;
-
-      const resNeg = await supabase
-        .from("absa_tweets")
-        .select("*", { count: "exact", head: true })
-        .eq("qwen2.5-3b-instruct_sentiment", "negative");
-      countNeg = resNeg.count;
-
-      const resNeu = await supabase
-        .from("absa_tweets")
-        .select("*", { count: "exact", head: true })
-        .eq("qwen2.5-3b-instruct_sentiment", "neutral");
-      countNeu = resNeu.count;
-    } else {
-      // Fallback: try view absa_tweets_v
-      const resV = await supabase
-        .from("absa_tweets_v")
         .select("*", { count: "exact", head: true });
-      totalRecords = resV.count;
-
-      const resPos = await supabase
-        .from("absa_tweets_v")
-        .select("*", { count: "exact", head: true })
-        .eq("sentiment", "positive");
-      countPos = resPos.count;
-
-      const resNeg = await supabase
-        .from("absa_tweets_v")
-        .select("*", { count: "exact", head: true })
-        .eq("sentiment", "negative");
-      countNeg = resNeg.count;
-
-      const resNeu = await supabase
-        .from("absa_tweets_v")
-        .select("*", { count: "exact", head: true })
-        .eq("sentiment", "neutral");
-      countNeu = resNeu.count;
+      totalRecords = resFallback.count;
     }
 
     // 2. Total unique topics and time boundaries
