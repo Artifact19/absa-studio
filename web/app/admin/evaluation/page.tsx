@@ -226,6 +226,14 @@ export default function EvaluationPage() {
     return "bg-rose-500/15 border-rose-500/30 text-rose-800";
   };
 
+  const getKappaDotColor = (kappa: number) => {
+    if (kappa >= 0.8) return "bg-emerald-500";
+    if (kappa >= 0.6) return "bg-teal-500";
+    if (kappa >= 0.4) return "bg-amber-500";
+    if (kappa >= 0.2) return "bg-orange-500";
+    return "bg-rose-500";
+  };
+
   return (
     <div className="min-h-screen bg-[#edf1f7] liquid-glass-canvas py-4 px-3 sm:py-8 sm:px-8 space-y-6 sm:space-y-8">
       {/* 1. Top Glass Header */}
@@ -352,77 +360,68 @@ export default function EvaluationPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                 {/* 1. Quadratically Weighted Kappa */}
                 <div className="liquid-glass-slab rounded-2xl sm:rounded-[32px] p-5 sm:p-6 border border-white/85 space-y-4 shadow-xl relative overflow-hidden">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-bold uppercase tracking-wider text-indigo-700">
                       Quadratic Weighted Kappa (QWK)
                     </span>
-                    <span className="text-[10px] font-mono text-indigo-500 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200">
+                    <span className="text-[10px] font-mono text-indigo-500 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200 whitespace-nowrap shrink-0">
                       Standard
                     </span>
                   </div>
 
-                  <div className="flex items-baseline gap-3">
-                    <span className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight tabular-nums">
+                  <div className="flex flex-col items-start gap-2.5">
+                    <span className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight tabular-nums leading-none">
                       {metrics.kappaQuadratic}
                     </span>
-                    <span className={`text-xs font-extrabold px-3 py-1 rounded-full border ${getKappaBadgeColor(metrics.kappaQuadratic)}`}>
-                      {metrics.interpretation.quadratic}
+                    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-bold px-3 py-1 rounded-full border ${getKappaBadgeColor(metrics.kappaQuadratic)}`}>
+                      <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${getKappaDotColor(metrics.kappaQuadratic)}`} />
+                      <span>{metrics.interpretation.quadratic}</span>
                     </span>
                   </div>
-
-                  <p className="text-xs text-slate-500 leading-relaxed">
-                    Quadratic weighting — heavy penalty on polar flips.
-                  </p>
                 </div>
 
                 {/* 2. Linearly Weighted Kappa */}
                 <div className="liquid-glass-slab rounded-2xl sm:rounded-[32px] p-5 sm:p-6 border border-white/85 space-y-4 shadow-xl relative overflow-hidden">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
                       Linearly Weighted Kappa
                     </span>
-                    <span className="text-[10px] font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full border border-slate-200">
+                    <span className="text-[10px] font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full border border-slate-200 whitespace-nowrap shrink-0">
                       Linear Distance
                     </span>
                   </div>
 
-                  <div className="flex items-baseline gap-3">
-                    <span className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight tabular-nums">
+                  <div className="flex flex-col items-start gap-2.5">
+                    <span className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight tabular-nums leading-none">
                       {metrics.kappaLinear}
                     </span>
-                    <span className={`text-xs font-extrabold px-3 py-1 rounded-full border ${getKappaBadgeColor(metrics.kappaLinear)}`}>
-                      {metrics.interpretation.linear}
+                    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-bold px-3 py-1 rounded-full border ${getKappaBadgeColor(metrics.kappaLinear)}`}>
+                      <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${getKappaDotColor(metrics.kappaLinear)}`} />
+                      <span>{metrics.interpretation.linear}</span>
                     </span>
                   </div>
-
-                  <p className="text-xs text-slate-500 leading-relaxed">
-                    Linear weighting — proportional ordinal distance penalty.
-                  </p>
                 </div>
 
                 {/* 3. Unweighted Cohen's Kappa */}
                 <div className="liquid-glass-slab rounded-2xl sm:rounded-[32px] p-5 sm:p-6 border border-white/85 space-y-4 shadow-xl relative overflow-hidden">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
                       Unweighted Cohen&apos;s Kappa
                     </span>
-                    <span className="text-[10px] font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full border border-slate-200">
+                    <span className="text-[10px] font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full border border-slate-200 whitespace-nowrap shrink-0">
                       Exact Match
                     </span>
                   </div>
 
-                  <div className="flex items-baseline gap-3">
-                    <span className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight tabular-nums">
+                  <div className="flex flex-col items-start gap-2.5">
+                    <span className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight tabular-nums leading-none">
                       {metrics.kappaUnweighted}
                     </span>
-                    <span className={`text-xs font-extrabold px-3 py-1 rounded-full border ${getKappaBadgeColor(metrics.kappaUnweighted)}`}>
-                      {metrics.interpretation.unweighted}
+                    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-bold px-3 py-1 rounded-full border ${getKappaBadgeColor(metrics.kappaUnweighted)}`}>
+                      <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${getKappaDotColor(metrics.kappaUnweighted)}`} />
+                      <span>{metrics.interpretation.unweighted}</span>
                     </span>
                   </div>
-
-                  <p className="text-xs text-slate-500 leading-relaxed">
-                    Observed: <strong>{(metrics.observedAgreement * 100).toFixed(1)}%</strong> • Chance: <strong>{(metrics.expectedAgreement * 100).toFixed(1)}%</strong>
-                  </p>
                 </div>
               </div>
             </section>
